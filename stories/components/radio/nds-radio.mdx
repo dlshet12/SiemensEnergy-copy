@@ -1,0 +1,53 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as RadioStories from './nds-radio.stories';
+
+<Meta
+  of={RadioStories}
+  title="Components/Radio"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Radio
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 900 }}>
+    Single-select option control for mutually exclusive choices, with support for selected, hover, active, focus, and disabled states.
+  </p>
+</div>
+
+## Playground
+
+<Canvas of={RadioStories.Playground} />
+<Controls of={RadioStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-radio label="Label" name="example" value="one"></nds-radio>
+<nds-radio label="Label" name="example" value="two" checked></nds-radio>
+<nds-radio label="Label" name="example" value="three" disabled></nds-radio>`}
+/>
+
+## States
+
+<Story of={RadioStories.StatesMatrix} />
+
+## Dark And Light Preview
+
+<Story of={RadioStories.ThemePreview} />
+
+## Do
+
+- Use radio when the user must pick exactly one option from a group.
+- Keep all radios in a set under the same `name`.
+- Keep labels parallel and easy to compare.
+- Use disabled only when the option is temporarily unavailable.
+
+## Don't
+
+- Do not use radio for multi-select behavior.
+- Do not mix unrelated options in the same group.
+- Do not hide the currently selected option.
+- Do not create single-item radio groups.

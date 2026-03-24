@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as CheckboxStories from './nds-checkbox.stories';
+
+<Meta
+  of={CheckboxStories}
+  title="Components/Checkbox"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Checkbox
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 900 }}>
+    Boolean selection control supporting default, selected, indeterminate, read-only, disabled, focus, and error states.
+  </p>
+</div>
+
+## Playground
+
+<Canvas of={CheckboxStories.Playground} />
+<Controls of={CheckboxStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-checkbox label="Checkbox Text"></nds-checkbox>
+<nds-checkbox label="Checkbox Text" checked></nds-checkbox>
+<nds-checkbox label="Checkbox Text" indeterminate></nds-checkbox>
+<nds-checkbox label="Checkbox Text" state="error"></nds-checkbox>`}
+/>
+
+## States
+
+<Story of={CheckboxStories.StatesMatrix} />
+
+## Dark And Light Preview
+
+<Story of={CheckboxStories.ThemePreview} />
+
+## Do
+
+- Use checkbox for independent yes/no or multi-select choices.
+- Use `indeterminate` when a parent selection is only partially applied.
+- Keep labels short and scannable.
+- Pair `state="error"` with clear validation context nearby.
+
+## Don't
+
+- Do not use checkbox when only one option can be selected.
+- Do not combine `disabled` and interactive guidance.
+- Do not rely on color alone to explain state.
+- Do not use long sentence-style labels when a short phrase will do.
