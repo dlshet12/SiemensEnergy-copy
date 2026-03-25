@@ -31,13 +31,30 @@ import * as CheckboxStories from './nds-checkbox.stories';
 <nds-checkbox label="Checkbox Text" state="error"></nds-checkbox>`}
 />
 
-## States
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Checkbox uses global design tokens for theming. Dark mode should be applied from the app shell with
+  <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code>, not with a component-level theme attribute.
+</p>
 
-<Story of={CheckboxStories.StatesMatrix} />
+## Default
 
-## Dark And Light Preview
+<Story of={CheckboxStories.Default} />
 
-<Story of={CheckboxStories.ThemePreview} />
+## Checked
+
+<Story of={CheckboxStories.Checked} />
+
+## Indeterminate
+
+<Story of={CheckboxStories.Indeterminate} />
+
+## Disabled
+
+<Story of={CheckboxStories.Disabled} />
+
+## Error
+
+<Story of={CheckboxStories.Error} />
 
 ## Do
 

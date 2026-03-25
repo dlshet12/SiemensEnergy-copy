@@ -1,0 +1,45 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as ActionBarStories from './nds-action-bar.stories';
+
+<Meta
+  of={ActionBarStories}
+  title="Components/ActionBar"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # ActionBar
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    Contextual bar that groups primary and secondary actions for a selected item or view. Appears above lists,
+    tables, or detail panes when bulk actions become available.
+  </p>
+</div>
+
+<Canvas of={ActionBarStories.Playground} />
+<Controls of={ActionBarStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-action-bar
+  items='[{"label":"Label"},{"label":"Label"}]'
+  is-icon="true"
+  icon-position="right"
+></nds-action-bar>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Use <code style={{ marginLeft: 4 }}>label</code> for the item text in each action object.
+  Apply dark mode globally from the app shell with <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code>.
+</p>
+
+## Stories
+
+<Story of={ActionBarStories.TwoItems} />
+<Story of={ActionBarStories.ThreeItems} />
+<Story of={ActionBarStories.FourItems} />
+<Story of={ActionBarStories.FiveItems} />
+<Story of={ActionBarStories.SixItems} />

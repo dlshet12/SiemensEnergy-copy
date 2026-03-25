@@ -1,0 +1,48 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as BadgeStories from './nds-badge.stories';
+
+<Meta
+  of={BadgeStories}
+  title="Components/Badge"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Badge
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 900 }}>
+    Compact status or count label attached to another element. Highlights priorities, notification counts, or categorical states without dominating the layout.
+  </p>
+</div>
+
+<Canvas of={BadgeStories.Playground} />
+<Controls of={BadgeStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-badge variant="success" type="filled" label="Success"></nds-badge>
+<nds-badge variant="processing" type="dot" label="Processing"></nds-badge>
+<nds-badge count="99+" notification-size="2digit-medium"></nds-badge>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Badge uses global design tokens for theming. Apply dark mode from the app shell with
+  <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code>.
+</p>
+
+## Playground
+
+<Canvas of={BadgeStories.Playground} />
+
+## Variants
+
+Badge variants and types. Badges come in multiple variants and types to highlight status, priority, or categorical states without dominating the layout.
+
+<Story of={BadgeStories.Variants} />
+
+## Notification Count
+
+<Story of={BadgeStories.NotificationCount} />

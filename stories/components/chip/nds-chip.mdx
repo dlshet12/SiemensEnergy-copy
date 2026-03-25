@@ -1,0 +1,52 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as ChipStories from './nds-chip.stories';
+
+<Meta
+  of={ChipStories}
+  title="Components/Chip"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Chip
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 900 }}>
+    Chips are used to show the key words while searching. And in filters to select to alter the results. Compact tokens representing selections, filters, or attributes.
+  </p>
+</div>
+
+<Canvas of={ChipStories.Playground} />
+<Controls of={ChipStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-chip label="Label" variant="basic"></nds-chip>
+<nds-chip label="Label" variant="closable"></nds-chip>
+<nds-chip label="Label" variant="number-badge" number-badge-count="1" number-badge-variant="warning"></nds-chip>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Chip uses global design tokens for theming. Apply dark mode from the app shell with
+  <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code>.
+</p>
+
+## Playground
+
+<Canvas of={ChipStories.Playground} />
+
+## Variants
+
+Chip variants. Chips come in several variants, each optimized for different use cases.
+
+<Story of={ChipStories.Variants} />
+
+## States
+
+<Story of={ChipStories.States} />
+
+## Number Badges
+
+<Story of={ChipStories.NumberBadges} />

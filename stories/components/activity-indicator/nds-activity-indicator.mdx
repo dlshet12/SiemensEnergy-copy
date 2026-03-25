@@ -1,0 +1,55 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as ActivityIndicatorStories from './nds-activity-indicator.stories';
+
+<Meta
+  of={ActivityIndicatorStories}
+  title="Components/ActivityIndicator"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Activity Indicator
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 900 }}>
+    Visual feedback that a process is in progress, such as loading data or running a simulation.
+  </p>
+</div>
+
+<Canvas of={ActivityIndicatorStories.Playground} />
+<Controls of={ActivityIndicatorStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-activity-indicator size="large" label="Loading..."></nds-activity-indicator>
+<nds-activity-indicator size="small"></nds-activity-indicator>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Activity indicator reads global design tokens. Use <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code> on a
+  parent container or application root for dark mode.
+</p>
+
+## Default
+
+<Canvas of={ActivityIndicatorStories.Default} />
+
+## Activity Indicator
+
+<Story of={ActivityIndicatorStories.ActivityIndicator} />
+
+## Do
+
+- Use it when content or actions need a short loading state.
+- Keep the label concise when shown.
+- Match size to the importance of the loading region.
+- Use global theme tokens from the app shell.
+
+## Don't
+
+- Do not show multiple large loaders in the same compact area.
+- Do not keep loaders visible after data is ready.
+- Do not use long sentences as loading labels.
+- Do not hardcode theme colors inside consuming screens.

@@ -2,7 +2,7 @@ const template = document.createElement('template');
 template.innerHTML = `
   <style>
     :host {
-      --nds-radio-border: var(--color-neutrals-400, #707070);
+      --nds-radio-border: var(--color-neutrals-500, #525252);
       --nds-radio-dot: transparent;
       --nds-radio-label: var(--color-neutrals-950, #050505);
       --nds-radio-bg: transparent;
@@ -11,16 +11,6 @@ template.innerHTML = `
       display: inline-flex;
       font-family: var(--font-family-base, system-ui, sans-serif);
       color: var(--nds-radio-label);
-    }
-
-    :host([theme='dark']) {
-      --nds-radio-border: var(--color-neutrals-200, #CACACA);
-      --nds-radio-label: var(--color-alphas-white-100, #FFFFFF);
-    }
-
-    :host([theme='light']) {
-      --nds-radio-border: var(--color-neutrals-500, #525252);
-      --nds-radio-label: var(--color-neutrals-950, #050505);
     }
 
     :host([state='hover']) {
@@ -128,7 +118,7 @@ template.innerHTML = `
 
 export class NdsRadio extends HTMLElement {
   static get observedAttributes() {
-    return ['checked', 'disabled', 'label', 'name', 'state', 'theme', 'value'];
+    return ['checked', 'disabled', 'label', 'name', 'state', 'value'];
   }
 
   private _input: HTMLInputElement | null = null;
@@ -144,9 +134,8 @@ export class NdsRadio extends HTMLElement {
   }
 
   connectedCallback() {
-    ['checked', 'disabled', 'label', 'name', 'state', 'theme', 'value'].forEach((prop) => this._upgradeProperty(prop));
+    ['checked', 'disabled', 'label', 'name', 'state', 'value'].forEach((prop) => this._upgradeProperty(prop));
     this._input?.addEventListener('change', this._handleChange);
-    if (!this.hasAttribute('theme')) this.setAttribute('theme', 'light');
     this._syncInput();
     this._syncLabel();
   }

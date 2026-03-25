@@ -2,7 +2,7 @@ const template = document.createElement('template');
 template.innerHTML = `
   <style>
     :host {
-      --nds-checkbox-border: var(--color-neutrals-400, #707070);
+      --nds-checkbox-border: var(--color-neutrals-500, #525252);
       --nds-checkbox-bg: transparent;
       --nds-checkbox-icon: transparent;
       --nds-checkbox-label: var(--color-neutrals-950, #050505);
@@ -12,18 +12,6 @@ template.innerHTML = `
       display: inline-flex;
       font-family: var(--font-family-base, system-ui, sans-serif);
       color: var(--nds-checkbox-label);
-    }
-
-    :host([theme='dark']) {
-      --nds-checkbox-border: var(--color-neutrals-200, #CACACA);
-      --nds-checkbox-label: var(--color-alphas-white-100, #FFFFFF);
-      --nds-checkbox-marker: var(--nds-checkbox-label);
-    }
-
-    :host([theme='light']) {
-      --nds-checkbox-border: var(--color-neutrals-500, #525252);
-      --nds-checkbox-label: var(--color-neutrals-950, #050505);
-      --nds-checkbox-marker: var(--nds-checkbox-label);
     }
 
     :host([state='hover']) {
@@ -165,7 +153,7 @@ template.innerHTML = `
 
 export class NdsCheckbox extends HTMLElement {
   static get observedAttributes() {
-    return ['checked', 'disabled', 'indeterminate', 'label', 'readonly', 'state', 'theme'];
+    return ['checked', 'disabled', 'indeterminate', 'label', 'readonly', 'state'];
   }
 
   private _input: HTMLInputElement | null = null;
@@ -182,10 +170,9 @@ export class NdsCheckbox extends HTMLElement {
   }
 
   connectedCallback() {
-    ['checked', 'disabled', 'indeterminate', 'label', 'readonly', 'state', 'theme'].forEach((prop) => this._upgradeProperty(prop));
+    ['checked', 'disabled', 'indeterminate', 'label', 'readonly', 'state'].forEach((prop) => this._upgradeProperty(prop));
     this._input?.addEventListener('change', this._handleChange);
     this._input?.addEventListener('click', this._handleClick);
-    if (!this.hasAttribute('theme')) this.setAttribute('theme', 'light');
     this._syncInput();
     this._syncLabel();
   }

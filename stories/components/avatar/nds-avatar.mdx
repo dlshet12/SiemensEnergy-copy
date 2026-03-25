@@ -1,0 +1,76 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as AvatarStories from './nds-avatar.stories';
+
+<Meta
+  of={AvatarStories}
+  title="Components/Avatar"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Avatar
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 900 }}>
+    Small identity component representing a person, team, or entity. Used in headers, comments, assignments, and presence indicators.
+  </p>
+</div>
+
+<Canvas of={AvatarStories.Playground} />
+<Controls of={AvatarStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-avatar variant="initials" initials="EJ" size="xl"></nds-avatar>
+<nds-avatar variant="image" src="avatar.png" alt="Team member" size="lg"></nds-avatar>
+<nds-avatar variant="icon-profile" size="md" show-badge badge-content="2"></nds-avatar>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Avatar uses global design tokens for theming. Apply dark mode from the app shell with
+  <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code>.
+</p>
+
+## Playground
+
+<Canvas of={AvatarStories.Playground} />
+
+## Initials Variants
+
+<Story of={AvatarStories.InitialsVariants} />
+
+## Image Variants
+
+<Story of={AvatarStories.ImageVariants} />
+
+## Icon Profile Variants
+
+<Story of={AvatarStories.IconProfileVariants} />
+
+## Icon Organization Variants
+
+<Story of={AvatarStories.IconOrganizationVariants} />
+
+## With Badge
+
+<Story of={AvatarStories.WithBadge} />
+
+## Groups
+
+<Story of={AvatarStories.Groups} />
+
+## Do
+
+- Use initials when no profile image is available.
+- Keep avatar size consistent within the same layout region.
+- Use badge sparingly for high-signal notifications only.
+- Provide `alt` text for image avatars when they convey identity.
+
+## Don't
+
+- Do not mix too many avatar sizes in a compact group.
+- Do not rely on badge color alone to communicate urgency.
+- Do not use long text inside initials avatars.
+- Do not attach large notification counts to very small avatars.

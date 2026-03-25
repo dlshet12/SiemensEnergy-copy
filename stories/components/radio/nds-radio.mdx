@@ -30,13 +30,35 @@ import * as RadioStories from './nds-radio.stories';
 <nds-radio label="Label" name="example" value="three" disabled></nds-radio>`}
 />
 
-## States
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Radio also reads global theme tokens. Use
+  <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code>
+  on a parent container or application root instead of passing a theme attribute to the component.
+</p>
 
-<Story of={RadioStories.StatesMatrix} />
+## Default
 
-## Dark And Light Preview
+Default radio button state. Radio buttons allow users to select exactly one option from a set of mutually exclusive choices.
 
-<Story of={RadioStories.ThemePreview} />
+<Story of={RadioStories.Default} />
+
+## Radio Group
+
+Radio button group. Use radio buttons when users need to select one option from a set of mutually exclusive choices.
+
+<Story of={RadioStories.RadioGroup} />
+
+## Radio Disabled
+
+Disabled state. Use when the radio option is not available or the action cannot be performed.
+
+<Story of={RadioStories.RadioDisabled} />
+
+## Radio Error
+
+Error state. Use when validation fails or the selection is invalid.
+
+<Story of={RadioStories.RadioError} />
 
 ## Do
 
