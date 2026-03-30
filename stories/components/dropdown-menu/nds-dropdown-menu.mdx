@@ -1,0 +1,51 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as DropdownMenuStories from './nds-dropdown-menu.stories';
+
+<Meta
+  of={DropdownMenuStories}
+  title="Components/DropdownMenu"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # DropdownMenu
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 980 }}>
+    Control for choosing one option from a list, or exposing contextual actions. Suitable for mode selection, views, and object-level menus.
+  </p>
+</div>
+
+<Canvas of={DropdownMenuStories.Docs} />
+<Controls of={DropdownMenuStories.Docs} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-dropdown-menu
+  options='[
+    {"label":"Option 1","selected":true,"showCheckmark":true,"showIcon":true,"iconName":"place"},
+    {"label":"Option 2","selected":false,"showCheckmark":true,"showIcon":true,"iconName":"place"}
+  ]'
+  show-clear-all
+  size="md"
+></nds-dropdown-menu>`}
+/>
+
+## Stories
+
+### Option
+<Story of={DropdownMenuStories.Option} />
+
+### Without Clear All
+<Story of={DropdownMenuStories.WithoutClearAll} />
+
+### With Clear All
+<Story of={DropdownMenuStories.WithClearAll} />
+
+### Simple Options
+<Story of={DropdownMenuStories.SimpleOptions} />
+
+### Size Variants
+<Story of={DropdownMenuStories.SizeVariants} />

@@ -1,0 +1,73 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as SliderStories from './nds-slider.stories';
+
+<Meta
+  of={SliderStories}
+  title="Components/Slider"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Slider
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 980 }}>
+    A slider is an input control that lets users select a single value or a value range by moving thumb controls along
+    a track.
+  </p>
+</div>
+
+<Canvas of={SliderStories.Playground} />
+<Controls of={SliderStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-slider default-value="[50]"></nds-slider>
+<nds-slider default-value="[25,75]" range="true"></nds-slider>
+<nds-slider default-value="[50]" show-value-box="true" show-text-label="true" text-label="Text"></nds-slider>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 960 }}>
+  Use <code style={{ marginLeft: 4 }}>default-value</code> for initial thumb placement or
+  <code style={{ marginLeft: 4 }}>value</code> for explicit values. The component supports pointer dragging, keyboard
+  arrows, range mode, and the same dark theme wrapper used across the component library stories.
+</p>
+
+## Stories
+
+### Default
+<Story of={SliderStories.Default} />
+
+### With Percentage Labels
+<Story of={SliderStories.WithPercentageLabels} />
+
+### With Value Box
+<Story of={SliderStories.WithValueBox} />
+
+### With Text Label
+<Story of={SliderStories.WithTextLabel} />
+
+### Range
+<Story of={SliderStories.Range} />
+
+### Disabled
+<Story of={SliderStories.Disabled} />
+
+### All Variants
+<Story of={SliderStories.AllVariants} />
+
+## Do
+
+- Use a slider when users benefit from quick, approximate adjustment with immediate visual feedback.
+- Show a value box when the numeric value needs to stay visible while dragging.
+- Use range mode for bounded intervals such as thresholds or filters.
+- Add a text label when the surrounding context does not already explain the slider purpose.
+
+## Don't
+
+- Do not use a slider for precise input where typed entry is more appropriate.
+- Do not hide the meaning of the scale when min and max are ambiguous.
+- Do not enable interaction for values that should remain read-only.
+- Do not mix multiple unlabeled sliders in one dense area without enough context.

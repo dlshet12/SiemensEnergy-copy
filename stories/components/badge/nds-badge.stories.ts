@@ -54,7 +54,7 @@ function createBadge(args: {
 function createDarkPanel() {
   const panel = document.createElement('div');
   panel.setAttribute('data-theme', 'dark');
-  panel.style.cssText = 'padding: 24px; background: #0D0D0D; border-radius: 12px;';
+  // panel.style.cssText = 'padding: 24px; background: #0D0D0D; border-radius: 12px;';
   return panel;
 }
 

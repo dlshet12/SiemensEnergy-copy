@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as TooltipStories from './nds-tooltip.stories';
+
+<Meta
+  of={TooltipStories}
+  title="Components/Tooltip"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Tooltip
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    A tooltip provides additional context or information when users hover over or focus on an element.
+  </p>
+</div>
+
+<Canvas of={TooltipStories.Playground} />
+<Controls of={TooltipStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-tooltip label="This is a tooltip" position="right">
+  <nds-button variant="primary" size="medium">Hover me</nds-button>
+</nds-tooltip>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Tooltip works with any slotted trigger element. It opens on hover and focus, supports directional placement, and
+  respects optional open and close delays.
+</p>
+
+## Stories
+
+### Default
+<Story of={TooltipStories.Default} />
+
+### On Icon Button
+<Story of={TooltipStories.OnIconButton} />
+
+## Do
+
+- Use tooltips for short, supporting context that is helpful but not required to complete the task.
+- Keep the copy concise and easy to scan.
+- Attach the tooltip to a clear interactive or focusable trigger.
+- Use focus behavior so keyboard users can access the same information.
+
+## Don't
+
+- Do not place essential instructions only inside a tooltip.
+- Do not use long paragraphs or multi-step guidance in tooltip content.
+- Do not attach tooltips to disabled controls that cannot receive focus.
+- Do not stack multiple nearby tooltips in a cramped area.

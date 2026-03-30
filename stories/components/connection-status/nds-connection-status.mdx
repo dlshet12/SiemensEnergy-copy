@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as ConnectionStatusStories from './nds-connection-status.stories';
+
+<Meta
+  of={ConnectionStatusStories}
+  title="Components/ConnectionStatus"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # ConnectionStatus
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 980 }}>
+    Compact indicator of integration or device connectivity state. Shows connected, partial, or down status with optional detail text and timestamp.
+  </p>
+</div>
+
+<Canvas of={ConnectionStatusStories.Docs} />
+<Controls of={ConnectionStatusStories.Docs} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-connection-status
+  status="connected"
+  variant="detail-timestamp"
+  detail-text="2 Sources Delayed"
+  timestamp="Since 12:12"
+></nds-connection-status>`}
+/>
+
+## Stories
+
+### Default
+<Story of={ConnectionStatusStories.Default} />
+
+### Icon Only
+<Story of={ConnectionStatusStories.IconOnly} />
+
+### Detail
+<Story of={ConnectionStatusStories.Detail} />
+
+### Detail Timestamp
+<Story of={ConnectionStatusStories.DetailTimestamp} />
+
+### All Statuses
+<Story of={ConnectionStatusStories.AllStatuses} />
+
+### Connected
+<Story of={ConnectionStatusStories.Connected} />
+
+### Partial
+<Story of={ConnectionStatusStories.Partial} />
+
+### Down
+<Story of={ConnectionStatusStories.Down} />
+
+### Clickable
+<Story of={ConnectionStatusStories.Clickable} />

@@ -1,0 +1,77 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as RatingStories from './nds-rating.stories';
+
+<Meta
+  of={RatingStories}
+  title="Components/Rating"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Rating
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    Input and display component to capture qualitative evaluation for recommendations, content, and feedback flows.
+  </p>
+</div>
+
+<Canvas of={RatingStories.Playground} />
+<Controls of={RatingStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-rating value="4.9" count="123" show-count="true" allow-half="true" read-only="true"></nds-rating>
+<nds-rating value="4.9" variant="compact" show-count="false"></nds-rating>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Rating supports both display and interactive modes. Set <code style={{ marginLeft: 4 }}>read-only="false"</code> to
+  allow keyboard and pointer input, and use <code style={{ marginLeft: 4 }}>[data-theme="dark"]</code> on a parent
+  for dark previews like the other component stories.
+</p>
+
+## Stories
+
+### Default
+<Story of={RatingStories.Default} />
+
+### With Half Star
+<Story of={RatingStories.WithHalfStar} />
+
+### Full Stars
+<Story of={RatingStories.FullStars} />
+
+### Low Rating
+<Story of={RatingStories.LowRating} />
+
+### Without Count
+<Story of={RatingStories.WithoutCount} />
+
+### Interactive
+<Story of={RatingStories.Interactive} />
+
+### Various Ratings
+<Story of={RatingStories.VariousRatings} />
+
+### Compact
+<Story of={RatingStories.Compact} />
+
+### Compact Without Count
+<Story of={RatingStories.CompactWithoutCount} />
+
+## Do
+
+- Use the default variant when people need to scan the actual star shape and fill level.
+- Use the compact variant when space is tight and the numeric rating is the primary signal.
+- Enable half ratings only when the product experience genuinely supports that precision.
+- Keep count visible when social proof matters.
+
+## Don't
+
+- Do not use interactive mode without a clear action or save behavior around it.
+- Do not hide the numeric value when precision matters for comparison.
+- Do not overload compact mode for detailed review breakdowns.
+- Do not mix different `max` scales in the same comparison area.

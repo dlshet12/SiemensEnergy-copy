@@ -1,0 +1,65 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as CommentsStories from './nds-comments.stories';
+
+<Meta
+  of={CommentsStories}
+  title="Components/Comments"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Comments
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 980 }}>
+    Compact comment panel for conversation, review notes, or threaded feedback. Supports header actions, typing states, standalone input, and deleting comments directly from the list.
+  </p>
+</div>
+
+<Canvas of={CommentsStories.Docs} />
+<Controls of={CommentsStories.Docs} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-comments
+  comments='[
+    {"id":"comment-1","initials":"JH","author":"Jane Hopper","timestamp":"Today, 11:55","text":"Enter your comment here..."}
+  ]'
+  input-placeholder="Start Typing"
+  header-title="Comments"
+></nds-comments>`}
+/>
+
+## Stories
+
+### Default
+<Story of={CommentsStories.Default} />
+
+### With Typing
+<Story of={CommentsStories.WithTyping} />
+
+### Two Comments
+<Story of={CommentsStories.TwoComments} />
+
+### Three Comments
+<Story of={CommentsStories.ThreeComments} />
+
+### Four Comments
+<Story of={CommentsStories.FourComments} />
+
+### Without Header
+<Story of={CommentsStories.WithoutHeader} />
+
+### Standalone Comment Item
+<Story of={CommentsStories.StandaloneCommentItem} />
+
+### Standalone Comment Input
+<Story of={CommentsStories.StandaloneCommentInput} />
+
+### Standalone Comment Input Typing
+<Story of={CommentsStories.StandaloneCommentInputTyping} />
+
+### All Variants
+<Story of={CommentsStories.AllVariants} />

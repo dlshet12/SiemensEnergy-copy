@@ -1,0 +1,66 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as ProgressStories from './nds-progress-bar.stories';
+
+<Meta
+  of={ProgressStories}
+  title="Components/ProgressBar"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # ProgressBar
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    A progress bar component communicates to the user the progress of a particular process.
+  </p>
+</div>
+
+<Canvas of={ProgressStories.Playground} />
+<Controls of={ProgressStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-progress-bar value="50" loading-text="Loading, please wait..." show-percentage="true"></nds-progress-bar>`}
+/>
+
+## Stories
+
+### Playground
+Interactive playground for the ProgressBar component. Changing the value control updates the preview immediately.
+<Story of={ProgressStories.Playground} />
+
+### Default
+<Story of={ProgressStories.Default} />
+
+### Ten Percent
+<Story of={ProgressStories.TenPercent} />
+
+### Twenty Percent
+<Story of={ProgressStories.TwentyPercent} />
+
+### Thirty Percent
+<Story of={ProgressStories.ThirtyPercent} />
+
+### Forty Percent
+<Story of={ProgressStories.FortyPercent} />
+
+### Fifty Percent
+<Story of={ProgressStories.FiftyPercent} />
+
+### Seventy Five Percent
+<Story of={ProgressStories.SeventyFivePercent} />
+
+### One Hundred Percent
+<Story of={ProgressStories.OneHundredPercent} />
+
+### Without Percentage
+<Story of={ProgressStories.WithoutPercentage} />
+
+### Custom Text
+<Story of={ProgressStories.CustomText} />
+
+### Multiple Progress Bars
+<Story of={ProgressStories.MultipleProgressBars} />

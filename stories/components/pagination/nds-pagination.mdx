@@ -1,0 +1,49 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as PaginationStories from './nds-pagination.stories';
+
+<Meta
+  of={PaginationStories}
+  title="Components/Pagination"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Pagination
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    Pagination allows you to divide large amounts of content into smaller chunks across multiple pages.
+  </p>
+</div>
+
+<Canvas of={PaginationStories.Playground} />
+<Controls of={PaginationStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-pagination total="10" value="2"></nds-pagination>`}
+/>
+
+## Stories
+
+### Playground
+Interactive playground for the Pagination component. Use the controls below to experiment with different totals and active values.
+<Story of={PaginationStories.Playground} />
+
+### Default
+Default pagination for common page navigation.
+<Story of={PaginationStories.Default} />
+
+### With Truncation
+Pagination automatically collapses the middle when the total page count is greater than 7.
+<Story of={PaginationStories.WithTruncation} />
+
+### Sizes
+Small, medium, and large pagination variants.
+<Story of={PaginationStories.Sizes} />
+
+### Disabled
+Disabled pagination state when navigation should not be available.
+<Story of={PaginationStories.Disabled} />

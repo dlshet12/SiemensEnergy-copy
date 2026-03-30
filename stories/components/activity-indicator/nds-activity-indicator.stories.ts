@@ -43,7 +43,7 @@ export const Playground: Story = {
   render: (args) => {
     const root = document.createElement('div');
     root.setAttribute('data-theme', 'dark');
-    root.style.cssText = 'padding: 24px; background: #0D0D0D; border-radius: 12px; display: flex; justify-content: center;';
+    // root.style.cssText = 'padding: 24px; background: #0D0D0D; border-radius: 12px; display: flex; justify-content: center;';
     root.appendChild(createIndicator(args));
     return root;
   }

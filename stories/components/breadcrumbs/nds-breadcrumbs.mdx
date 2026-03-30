@@ -1,0 +1,56 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as BreadcrumbStories from './nds-breadcrumbs.stories';
+
+<Meta
+  of={BreadcrumbStories}
+  title="Components/Breadcrumbs"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Breadcrumbs
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    Breadcrumbs are a navigation system used to show a user's location in a site or app.
+  </p>
+</div>
+
+<Canvas of={BreadcrumbStories.Playground} />
+<Controls of={BreadcrumbStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-breadcrumbs
+  items='[{"label":"Item 1","href":"#"},{"label":"Item 2","href":"#"},{"label":"Item 3","href":"#"},{"label":"Item 4"}]'
+></nds-breadcrumbs>`}
+/>
+
+<p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 12, lineHeight: 1.5, maxWidth: 900 }}>
+  Use <code style={{ marginLeft: 4 }}>max-visible-items</code> to collapse long paths, and
+  <code style={{ marginLeft: 4 }}>multiline</code> when the breadcrumb trail should wrap.
+</p>
+
+## Stories
+
+### Playground
+Interactive playground for the Breadcrumbs component. Use the controls below to experiment with different configurations.
+<Story of={BreadcrumbStories.Playground} />
+
+### Group
+Standard breadcrumb group for a simple path hierarchy.
+<Story of={BreadcrumbStories.Group} />
+
+### Group with 8 items
+Extended breadcrumb path showing all items without collapsing.
+<Story of={BreadcrumbStories.GroupWith8Items} />
+
+### Overflow Group
+Long breadcrumb path collapsed with an ellipsis to prevent overflow.
+<Story of={BreadcrumbStories.OverflowGroup} />
+
+### Multi-Row Group
+Breadcrumb group that wraps across multiple rows when the available width is constrained.
+<Story of={BreadcrumbStories.MultiRowGroup} />

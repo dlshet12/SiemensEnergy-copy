@@ -1,0 +1,58 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as AssetHealthStories from './nds-asset-health.stories';
+
+<Meta
+  of={AssetHealthStories}
+  title="Components/AssetHealth"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # AssetHealth
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 980 }}>
+    Domain-specific card showing the current and historical health of an asset. Surfaces key metrics, status, and quick scanning in one compact view.
+  </p>
+</div>
+
+<Canvas of={AssetHealthStories.Docs} />
+<Controls of={AssetHealthStories.Docs} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-asset-health
+  assets='[
+    {"name":"Transformer - 07","date":"12/01/2025","time":"10:30 AM","health":72,"efficiency":92,"lifespan":"5y","critical":true},
+    {"name":"Substation-21","date":"12/01/2025","time":"09:45 AM","health":85,"efficiency":88,"lifespan":"3y"}
+  ]'
+></nds-asset-health>`}
+/>
+
+## Stories
+
+### Default
+Basic asset health card with two assets.
+<Story of={AssetHealthStories.Default} />
+
+### Multiple Assets
+When there are more than 2 assets, the list becomes scrollable.
+<Story of={AssetHealthStories.MultipleAssets} />
+
+### Critical Health
+Assets with health below 80% show a critical alert icon and red health text.
+<Story of={AssetHealthStories.CriticalHealth} />
+
+### Good Health
+Assets with health above 90% show green text for health. Efficiency above 90% also shows green text.
+<Story of={AssetHealthStories.GoodHealth} />
+
+### Single Asset
+Single asset view.
+<Story of={AssetHealthStories.SingleAsset} />
+
+### Empty
+Asset health card with no assets.
+<Story of={AssetHealthStories.Empty} />

@@ -1,0 +1,54 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as EmptyStateStories from './nds-empty-state.stories';
+
+<Meta
+  of={EmptyStateStories}
+  title="Components/EmptyState"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # EmptyState
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    Used incase no data is available.
+  </p>
+</div>
+
+<Canvas of={EmptyStateStories.Default} />
+<Controls of={EmptyStateStories.Default} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-empty-state
+  icon="folder"
+  description="No data to display."
+  primary-label="Button"
+></nds-empty-state>`}
+/>
+
+## Stories
+
+### Default
+<Story of={EmptyStateStories.Default} />
+
+### With Button
+<Story of={EmptyStateStories.WithButton} />
+
+### Small
+<Story of={EmptyStateStories.Small} />
+
+### Large
+<Story of={EmptyStateStories.Large} />
+
+### With Actions
+<Story of={EmptyStateStories.WithActions} />
+
+### Multiple Empty States
+<Story of={EmptyStateStories.MultipleEmptyStates} />
+
+### Different Icons
+<Story of={EmptyStateStories.DifferentIcons} />

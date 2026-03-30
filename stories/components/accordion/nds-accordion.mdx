@@ -1,0 +1,61 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as AccordionStories from './nds-accordion.stories';
+
+<Meta
+  of={AccordionStories}
+  title="Components/Accordion"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Accordion
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 920 }}>
+    Collapsible container that reveals or hides sections of related content. Ideal for dense settings, FAQs, and configuration panels where vertical space is limited.
+  </p>
+</div>
+
+<Canvas of={AccordionStories.Playground} />
+<Controls of={AccordionStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-accordion
+  type="single"
+  size="md"
+  items='[
+    {"id":"panel-1","title":"This is panel header","content":"<p>Accordion content.</p>"},
+    {"id":"panel-2","title":"Another panel header","content":"<p>More content.</p>"},
+    {"id":"panel-3","title":"Third panel header","content":"<p>Open by default.</p>","open":true}
+  ]'
+></nds-accordion>`}
+/>
+
+## Stories
+
+### Playground
+Interactive playground for the Accordion component.
+<Story of={AccordionStories.Playground} />
+
+### Single
+Single accordion. In single mode, only one panel can be open at a time.
+<Story of={AccordionStories.Single} />
+
+### Multiple
+Multiple accordion. In multiple mode, users can open and close panels independently.
+<Story of={AccordionStories.Multiple} />
+
+### With Links
+Accordion headers can include a contextual link aligned to the right.
+<Story of={AccordionStories.WithLinks} />
+
+### Sizes
+Small, medium, and large size variations.
+<Story of={AccordionStories.Sizes} />
+
+### Complex Content
+Accordion panels can contain richer formatted content like paragraphs and lists.
+<Story of={AccordionStories.ComplexContent} />

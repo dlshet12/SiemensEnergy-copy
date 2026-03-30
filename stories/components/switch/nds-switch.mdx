@@ -1,0 +1,86 @@
+import { Canvas, Controls, Meta, Source, Story } from '@storybook/blocks';
+import * as SwitchStories from './nds-switch.stories';
+
+<Meta
+  of={SwitchStories}
+  title="Components/Switch"
+  parameters={{
+    docs: { source: { type: 'none' } }
+  }}
+/>
+
+<div style={{ fontFamily: 'var(--font-family-base, \'DM Sans\'), system-ui, sans-serif' }}>
+  # Switch
+  <p style={{ color: 'var(--color-neutrals-600, #3d3d3d)', marginTop: 8, lineHeight: 1.5, maxWidth: 900 }}>
+    A toggle enabling users to switch a feature or capability on and off.
+  </p>
+</div>
+
+## Playground
+
+<Canvas of={SwitchStories.Playground} />
+<Controls of={SwitchStories.Playground} />
+
+## Usage
+
+<Source
+  language="html"
+  code={`<nds-switch label="Enable feature"></nds-switch>
+<nds-switch label="Enable feature" checked></nds-switch>
+<nds-switch label="Enable feature" show-icon></nds-switch>
+<nds-switch label="Enable feature" checked show-icon></nds-switch>`}
+/>
+
+## Default
+
+Default switch state. Use for simple binary settings with immediate feedback.
+
+<Story of={SwitchStories.Default} />
+
+## With Icon
+
+Switches with icons add a stronger on/off cue inside the thumb.
+
+<Story of={SwitchStories.WithIcon} />
+
+## Disabled
+
+Disabled state. Use when the setting is unavailable or temporarily blocked.
+
+<Story of={SwitchStories.Disabled} />
+
+## Without Label
+
+Label-free switch for compact layouts when surrounding UI already provides context.
+
+<Story of={SwitchStories.WithoutLabel} />
+
+## With Icon No Label
+
+Compact icon switch without adjacent text.
+
+<Story of={SwitchStories.WithIconNoLabel} />
+
+## Interactive
+
+Interactive examples for quick testing.
+
+<Story of={SwitchStories.Interactive} />
+
+## All Variants
+
+Desktop/tablet and mobile matrices showing selected, icon, unselected, focus, hover, and disabled states.
+
+<Story of={SwitchStories.AllVariants} />
+
+## Do
+
+- Use switch for immediate on/off settings.
+- Keep labels short and action-oriented.
+- Use disabled only when the user cannot change the setting.
+
+## Don't
+
+- Do not use switch for actions that require confirmation after toggle.
+- Do not hide important meaning if the switch has no label.
+- Do not use switch when users must choose between multiple options.
